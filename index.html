@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafana Labs Strategic Brief</title>
+<style>
+:root{
+  --bg:#07110f;
+  --bg2:#0c1715;
+  --panel:#111d1a;
+  --panel2:#14231f;
+  --line:#27433b;
+  --text:#eff8f4;
+  --muted:#a9c0b8;
+  --soft:#d4e7df;
+  --green:#7ee787;
+  --cyan:#79cfff;
+  --amber:#f2c86b;
+  --red:#ff8f80;
+  --shadow:0 18px 60px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 15% 0%,rgba(126,231,135,.11),transparent 28%),linear-gradient(180deg,var(--bg),#091411 45%,#07100f);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{min-height:78vh;display:grid;align-items:end;padding:30px 22px 36px;border-bottom:1px solid rgba(255,255,255,.07);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,17,15,.98) 0%,rgba(7,17,15,.84) 48%,rgba(7,17,15,.55) 100%),repeating-linear-gradient(90deg,transparent 0 64px,rgba(126,231,135,.08) 65px 66px),repeating-linear-gradient(0deg,transparent 0 48px,rgba(121,207,255,.06) 49px 50px);pointer-events:none}
+.hero-inner{position:relative;max-width:1180px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.72fr);gap:30px;align-items:end}
+.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:0;font-size:.78rem;margin:0 0 10px}
+h1{font-size:clamp(2.45rem,5.5vw,5.4rem);line-height:.94;margin:0 0 18px;max-width:900px;letter-spacing:0}
+.lead{font-size:clamp(1.02rem,1.5vw,1.28rem);color:var(--soft);max-width:760px;margin:0}
+.hero-note{margin-top:20px;color:var(--muted);font-size:.95rem}
+.radar{background:rgba(17,29,26,.76);border:1px solid var(--line);box-shadow:var(--shadow);padding:18px;border-radius:8px}
+.radar h2{font-size:1rem;margin:0 0 12px;color:var(--green)}
+.radar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.metric{border:1px solid rgba(126,231,135,.22);background:rgba(9,20,17,.72);border-radius:8px;padding:12px;min-height:94px}
+.metric b{display:block;font-size:1.55rem;color:var(--text);line-height:1.1}
+.metric span{display:block;color:var(--muted);font-size:.84rem;margin-top:4px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(7,17,15,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;gap:8px;overflow:auto}
+.nav a{flex:0 0 auto;color:var(--text);border:1px solid var(--line);background:#10201c;border-radius:999px;padding:8px 11px;font-size:.9rem;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 20px}
+section{margin:0 0 44px}
+.section-head{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:14px}
+h2{font-size:clamp(1.45rem,2.5vw,2.25rem);line-height:1.05;margin:0;letter-spacing:0}
+.kicker{color:var(--green);font-size:.78rem;text-transform:uppercase;font-weight:800;margin:0 0 7px}
+.section-deck{color:var(--muted);max-width:620px;margin:0;font-size:.96rem}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{grid-column:span 4;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:8px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.card.wide{grid-column:span 8}
+.card.full{grid-column:1/-1}
+.card.half{grid-column:span 6}
+.card h3{margin:0 0 8px;font-size:1.05rem;line-height:1.2}
+.card p,.card li{color:var(--muted);font-size:.94rem}
+.card p{margin:0 0 10px}
+.card ul,.card ol{margin:0;padding-left:20px}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{display:inline-flex;border:1px solid rgba(121,207,255,.25);background:rgba(121,207,255,.08);color:#dff4ff;border-radius:999px;padding:6px 9px;font-size:.82rem}
+.timeline{display:grid;gap:10px}
+.t-row{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start;padding:12px;border:1px solid var(--line);background:rgba(17,29,26,.6);border-radius:8px}
+.year{color:var(--amber);font-weight:900}
+.stack{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}
+.layer{border:1px solid var(--line);background:#0e1b18;border-radius:8px;padding:12px;min-height:148px;position:relative}
+.layer:after{content:"";position:absolute;right:-8px;top:50%;width:8px;height:1px;background:var(--line)}
+.layer:last-child:after{display:none}
+.layer strong{display:block;color:var(--green);margin-bottom:6px}
+.layer span{display:block;color:var(--muted);font-size:.84rem}
+.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:8px;border:1px solid var(--line)}
+.table th,.table td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top;font-size:.92rem}
+.table th{background:#13241f;color:var(--green)}
+.table td{color:var(--muted);background:rgba(17,29,26,.48)}
+.quote{border-left:4px solid var(--green);padding:14px 16px;background:rgba(126,231,135,.07);color:var(--soft);font-size:1.08rem;margin:0;border-radius:0 8px 8px 0}
+.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.source{border:1px solid var(--line);border-radius:8px;background:rgba(17,29,26,.55);padding:12px}
+.source b{display:block;color:var(--text);margin-bottom:5px}
+.source span{display:block;color:var(--muted);font-size:.88rem}
+.flag{color:var(--amber);font-weight:800}
+.caveat{color:var(--red);font-weight:800}
+.footer{border-top:1px solid rgba(255,255,255,.08);color:var(--muted);padding:24px 20px 36px;text-align:center}
+@media (max-width:880px){
+  .hero{min-height:auto;padding:34px 16px 24px}
+  .hero-inner{grid-template-columns:1fr}
+  .radar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card,.card.wide,.card.half{grid-column:1/-1}
+  .section-head{display:block}
+  .stack{grid-template-columns:1fr}
+  .layer:after{display:none}
+  .source-list{grid-template-columns:1fr}
+  .t-row{grid-template-columns:68px 1fr}
+}
+@media (max-width:520px){
+  .radar-grid{grid-template-columns:1fr}
+  .nav a{font-size:.82rem}
+  .table{display:block;overflow:auto}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">Strategic Company Brief · Grafana Labs</p>
+      <h1>The Cockpit For Operational Truth</h1>
+      <p class="lead">Grafana Labs is not just a dashboard company. It is an open observability company using community adoption, telemetry breadth, and managed cloud convenience to become the shared control surface for complex software operations.</p>
+      <p class="hero-note">Prepared for Thi · 17 May 2026 · built from official Grafana sources plus selected funding and market reporting.</p>
+    </div>
+    <aside class="radar" aria-label="Company snapshot">
+      <h2>Company Snapshot</h2>
+      <div class="radar-grid">
+        <div class="metric"><b>$400M+</b><span>ARR reported by Grafana Labs in 2025/2026 company materials</span></div>
+        <div class="metric"><b>7,000+</b><span>customers worldwide, with startup to Fortune 500 positioning</span></div>
+        <div class="metric"><b>$6B+</b><span>valuation after 2024 primary/secondary transaction</span></div>
+        <div class="metric"><b>1,600+</b><span>employees in 40+ countries, 100% remote-first</span></div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Page sections">
+  <div class="nav-inner">
+    <a href="#thesis">Thesis</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#funding">Funding</a>
+    <a href="#products">Products</a>
+    <a href="#customer">Customers</a>
+    <a href="#sales">Sales</a>
+    <a href="#locations">Locations</a>
+    <a href="#strategy">Strategy</a>
+    <a href="#sources">Sources</a>
+    <a href="#further">Further Research</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="thesis">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Core Read</p>
+        <h2>Grafana sells trust in complex systems.</h2>
+      </div>
+      <p class="section-deck">Dashboards are the visible layer. The commercial engine is full-stack observability across metrics, logs, traces, profiles, frontend telemetry, performance tests, incidents, and AI-assisted operational diagnosis.</p>
+    </div>
+    <div class="grid">
+      <article class="card wide">
+        <h3>What It Is</h3>
+        <p>Grafana Labs is an open observability company with an open-source distribution engine and a managed cloud/enterprise monetization layer. Its wedge is composability: customers can keep existing data sources and architectures while using Grafana as the shared operational cockpit.</p>
+        <div class="badge-row">
+          <span class="badge">Observability</span><span class="badge">Open source</span><span class="badge">Managed cloud</span><span class="badge">Enterprise reliability</span>
+        </div>
+      </article>
+      <article class="card">
+        <h3>What It Is Not</h3>
+        <p>It is not ERP and it does not execute business processes. It observes the technical substrate that process-critical systems depend on.</p>
+      </article>
+      <article class="card full">
+        <p class="quote">Process mining explains what happened in the business process. Grafana explains whether the technical substrate was healthy enough for that process to run.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Leadership</p>
+        <h2>Founder-led, product-led, community-led.</h2>
+      </div>
+      <p class="section-deck">The leadership story matters because Grafana Labs is commercializing a widely adopted open-source operating habit, not just selling a SaaS wrapper.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>Raj Dutt</h3>
+        <p>Co-founder and CEO. The company and commercial scaling narrative centers on him in Grafana source material.</p>
+      </article>
+      <article class="card">
+        <h3>Torkel Ödegaard</h3>
+        <p>Creator of Grafana and co-founder. Product/community legitimacy begins with the original Grafana project.</p>
+      </article>
+      <article class="card">
+        <h3>Anthony Woods</h3>
+        <p>Co-founder and historically CTO. Represents the technical company-building spine in the founder trio.</p>
+      </article>
+      <article class="card full">
+        <h3>Research Note</h3>
+        <p><span class="flag">Still needs one more verification pass:</span> the current broader executive roster beyond the founders. Secondary sources list additional legal, sales, and go-to-market leaders, but the page keeps official/current confidence higher by not overclaiming names.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="funding">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Funding & Scale</p>
+        <h2>Late-stage enterprise infrastructure profile.</h2>
+      </div>
+      <p class="section-deck">The investor and ARR pattern points to global infra software and IPO-scale ambition, not a small developer-tool niche.</p>
+    </div>
+    <div class="grid">
+      <article class="card wide">
+        <h3>Funding Timeline</h3>
+        <div class="timeline">
+          <div class="t-row"><div class="year">2019</div><div><strong>Series A: $24M.</strong> Led by Lightspeed, with Lead Edge participation.</div></div>
+          <div class="t-row"><div class="year">2021</div><div><strong>Series C: $220M.</strong> Co-led by Sequoia and Coatue; valuation stated at $3B.</div></div>
+          <div class="t-row"><div class="year">2022</div><div><strong>Series D: $240M.</strong> Led by GIC; J.P. Morgan and existing investors participated.</div></div>
+          <div class="t-row"><div class="year">2024</div><div><strong>Primary/secondary: about $270M.</strong> Valuation over $6B; ARR over $250M; more than 5,000 paying customers.</div></div>
+          <div class="t-row"><div class="year">2025</div><div><strong>Secondary transaction.</strong> Ontario Teachers' Pension Plan led; company reported $400M+ ARR and 7,000+ customers.</div></div>
+          <div class="t-row"><div class="year">2026</div><div><strong class="flag">Reported talks:</strong> SiliconANGLE cited The Information on a possible round around $9B valuation. Treat as reported, not confirmed.</div></div>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Investor Pattern</h3>
+        <ul>
+          <li>Lightspeed</li>
+          <li>Sequoia</li>
+          <li>Coatue</li>
+          <li>GIC</li>
+          <li>J.P. Morgan</li>
+          <li>Lead Edge</li>
+          <li>Ontario Teachers' Pension Plan</li>
+        </ul>
+      </article>
+      <article class="card full">
+        <h3>Deal Size Interpretation</h3>
+        <p>Grafana does not publish a clean average enterprise contract value. A rough blended proxy is $400M ARR / 7,000 customers, or about $57K ARR per customer, but that hides a skewed base of small paid users, mid-market accounts, and large enterprise contracts. The useful reading is <strong>usage-expanded enterprise observability contracts</strong>: telemetry volume, retention, support, governance, and breadth of stack adoption drive expansion.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Product System</p>
+        <h2>Not random tools. A telemetry operating stack.</h2>
+      </div>
+      <p class="section-deck">The portfolio maps cleanly from collection to storage/query, visualization, response, and AI-assisted diagnosis.</p>
+    </div>
+    <div class="stack" aria-label="Product stack">
+      <div class="layer"><strong>Collect</strong><span>Alloy, Beyla, OpenTelemetry-compatible ingestion paths and agents.</span></div>
+      <div class="layer"><strong>Store / Query</strong><span>Mimir for metrics, Loki for logs, Tempo for traces, Pyroscope for profiles.</span></div>
+      <div class="layer"><strong>Visualize</strong><span>Grafana dashboards, exploration, alerting, and shared operational views.</span></div>
+      <div class="layer"><strong>Validate / Respond</strong><span>k6 performance testing, incident and on-call workflows where packaged.</span></div>
+      <div class="layer"><strong>Assist</strong><span>AI-assisted onboarding, correlation, cost visibility, and faster diagnosis.</span></div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <article class="card half">
+        <h3>Core Commercial Surface</h3>
+        <ul>
+          <li><strong>Grafana:</strong> dashboards, visualization, alerting, exploration.</li>
+          <li><strong>Grafana Cloud:</strong> managed full-stack observability.</li>
+          <li><strong>Grafana Enterprise:</strong> enterprise-grade deployment, support, governance, plugins, and scale.</li>
+        </ul>
+      </article>
+      <article class="card half">
+        <h3>Product Strategy</h3>
+        <ul>
+          <li>Build open-source gravity first.</li>
+          <li>Keep composability and avoid data-source lock-in.</li>
+          <li>Use Voice of Customer signals from OSS, Cloud, community, support, feedback portal, and advisory inputs.</li>
+          <li>Monetize the expensive parts customers do not want to operate themselves.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="customer">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Target Customer</p>
+        <h2>The perfect customer is already feeling telemetry pain.</h2>
+      </div>
+      <p class="section-deck">Grafana wins when software reliability is strategic, observability cost is visible, and engineers already trust open tooling.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>Best Fit</h3>
+        <ul>
+          <li>Software-led enterprise</li>
+          <li>Cloud, hybrid, or distributed systems</li>
+          <li>Many SRE/platform/application teams</li>
+          <li>Downtime or customer-experience risk</li>
+          <li>Telemetry cost pressure</li>
+          <li>Prometheus/OpenTelemetry/Grafana culture</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Users</h3>
+        <p>SRE, DevOps, platform engineering, backend/frontend engineering, observability teams, and incident response teams.</p>
+      </article>
+      <article class="card">
+        <h3>Economic Buyers</h3>
+        <p>VP Engineering, CTO, CIO, Head of Platform, Head of Infrastructure, and sometimes CFO/FinOps when observability spend becomes material.</p>
+      </article>
+      <article class="card full">
+        <h3>Customer Evidence</h3>
+        <p>Fetched Grafana sources include SailPoint, Kushki, and Flexcity choosing Grafana Cloud for hosted observability, telemetry storage, support, and cost manageability. LATAM Airlines used Grafana Cloud for real-time observability linked to digital customer experience and SLO-driven operations.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="sales">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Sales Motion</p>
+        <h2>Practitioner adoption becomes enterprise expansion.</h2>
+      </div>
+      <p class="section-deck">The sales cycle is technical-first and trust-heavy: engineers adopt, teams standardize, enterprise buyers pay for managed scale and governance.</p>
+    </div>
+    <table class="table">
+      <thead><tr><th>Stage</th><th>What Happens</th><th>Why It Matters</th></tr></thead>
+      <tbody>
+        <tr><td>Open-source entry</td><td>Engineers adopt Grafana OSS or free Grafana Cloud.</td><td>Trust begins before procurement.</td></tr>
+        <tr><td>Team standardization</td><td>Observability teams standardize dashboards, alerting, and telemetry views.</td><td>Grafana becomes shared operating language.</td></tr>
+        <tr><td>Enterprise conversion</td><td>Security, support, retention, governance, billing, procurement, and uptime needs push paid conversion.</td><td>The buyer pays for scale and risk reduction.</td></tr>
+        <tr><td>Expansion</td><td>More teams and signal types are added: metrics, logs, traces, profiles, frontend, k6, incidents.</td><td>Usage depth drives contract growth.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="locations">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Locations & Operating Model</p>
+        <h2>Remote-first company, local enterprise reach.</h2>
+      </div>
+      <p class="section-deck">The operating model matches open source: distributed engineering, global community, and local enterprise support where density justifies it.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>New York Anchor</h3>
+        <p>Press releases and third-party office listings use New York as the headquarters/commercial anchor.</p>
+      </article>
+      <article class="card">
+        <h3>Remote-First</h3>
+        <p>Grafana careers material states 100% remote-first, 1,600+ employees, and 40+ countries.</p>
+      </article>
+      <article class="card">
+        <h3>Japan Subsidiary</h3>
+        <p>Grafana Labs announced a Tokyo subsidiary in 2025 to support Japanese enterprises and partners.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="strategy">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Strategic Map</p>
+        <h2>The wedge is openness. The monetization is managed complexity.</h2>
+      </div>
+      <p class="section-deck">Grafana's defense is community trust, composability, and cross-signal breadth. The risk is commoditization from open standards and hyperscaler-native tools.</p>
+    </div>
+    <div class="grid">
+      <article class="card half">
+        <h3>Competitive Landscape</h3>
+        <ul>
+          <li>Datadog</li>
+          <li>New Relic</li>
+          <li>Splunk / Cisco</li>
+          <li>AWS CloudWatch, Azure Monitor, Google Cloud operations</li>
+          <li>Prometheus, OpenTelemetry, ELK/OpenSearch, self-hosted Grafana stack</li>
+        </ul>
+      </article>
+      <article class="card half">
+        <h3>Open Questions</h3>
+        <ul>
+          <li>How defensible is open-source-led cloud monetization?</li>
+          <li>Does AI shift the category from dashboards to assisted diagnosis?</li>
+          <li>Can Grafana keep cost predictability while expanding telemetry volume?</li>
+          <li>How much market share is pulled toward hyperscaler-native observability?</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Sources</p>
+        <h2>Source-backed research anchors.</h2>
+      </div>
+      <p class="section-deck">Separate from interpretation. These are the pages used to ground the company profile, scale, funding, products, customer examples, and operating model.</p>
+    </div>
+    <div class="source-list">
+      <div class="source"><b>Grafana ARR/customers 2025 press</b><span><a href="https://grafana.com/press/2025/09/30/grafana-labs-surpasses-400m-arr-and-7000-customers-gains-new-investors-to-accelerate-global-expansion/">grafana.com/press/2025/09/30/...</a></span></div>
+      <div class="source"><b>Grafana 2026 growth/product press</b><span><a href="https://grafana.com/press/2026/02/03/grafana-labs-caps-a-breakout-year-of-growth-and-product-innovation/">grafana.com/press/2026/02/03/...</a></span></div>
+      <div class="source"><b>TechCrunch 2024 funding / valuation</b><span><a href="https://techcrunch.com/2024/08/21/grafana-labs-is-now-valued-at-6b/">techcrunch.com/2024/08/21/...</a></span></div>
+      <div class="source"><b>TechCrunch 2022 Series D</b><span><a href="https://techcrunch.com/2022/04/06/grafana-labs-raises-240m-series-d/">techcrunch.com/2022/04/06/...</a></span></div>
+      <div class="source"><b>Grafana 2021 Series C</b><span><a href="https://grafana.com/press/2021/08/24/grafana-labs-raises-220m-to-accelerate-global-adoption-and-development-of-open-source-visualization-and-observability-platform/">grafana.com/press/2021/08/24/...</a></span></div>
+      <div class="source"><b>Grafana 2019 Series A</b><span><a href="https://grafana.com/press/2019/10/24/grafana-labs-closes-series-a/">grafana.com/press/2019/10/24/...</a></span></div>
+      <div class="source"><b>Founders article</b><span><a href="https://grafana.com/blog/grafana-labs-founders-on-the-future-of-observability-and-how-to-scale-an-open-source-company/">grafana.com/blog/grafana-labs-founders...</a></span></div>
+      <div class="source"><b>OSS portfolio</b><span><a href="https://grafana.com/oss/">grafana.com/oss/</a></span></div>
+      <div class="source"><b>Grafana product</b><span><a href="https://grafana.com/products/cloud/grafana/">grafana.com/products/cloud/grafana/</a></span></div>
+      <div class="source"><b>Grafana Cloud</b><span><a href="https://grafana.com/products/cloud/">grafana.com/products/cloud/</a></span></div>
+      <div class="source"><b>Pricing</b><span><a href="https://grafana.com/pricing/">grafana.com/pricing/</a></span></div>
+      <div class="source"><b>Careers / remote footprint</b><span><a href="https://grafana.com/careers/">grafana.com/careers/</a></span></div>
+      <div class="source"><b>Japan subsidiary</b><span><a href="https://grafana.com/press/2025/11/12/grafana-labs-establishes-japan-subsidiary-to-accelerate-local-market-expansion/">grafana.com/press/2025/11/12/...</a></span></div>
+      <div class="source"><b>Customer examples</b><span><a href="https://grafana.com/blog/why-companies-choose-grafana-cloud-for-their-hosted-observability-platform/">grafana.com/blog/why-companies-choose...</a></span></div>
+      <div class="source"><b>LATAM customer example</b><span><a href="https://grafana.com/blog/how-latam-airlines-uses-grafana-cloud-for-real-time-observability-that-improves-customers-experiences/">grafana.com/blog/how-latam-airlines...</a></span></div>
+      <div class="source"><b>Voice of Customer program</b><span><a href="https://grafana.com/blog/grafana-labs-voice-of-customer-program-2025-unwrapped-and-whats-next/">grafana.com/blog/grafana-labs-voice...</a></span></div>
+      <div class="source"><b>VoC detail</b><span><a href="https://grafana.com/blog/inside-grafana-labs-voice-of-customer-program-whats-new-and-whats-next/">grafana.com/blog/inside-grafana-labs-voice...</a></span></div>
+      <div class="source"><b>Reported 2026 $9B talks</b><span><a href="https://siliconangle.com/2026/02/13/grafana-labs-reportedly-raising-funding-9b-valuation/">siliconangle.com/2026/02/13/...</a></span></div>
+    </div>
+  </section>
+
+  <section id="further">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Further Research</p>
+        <h2>Direct links for the next pass.</h2>
+      </div>
+      <p class="section-deck">These are useful links to deepen the page later: product docs, market comparison, customer proof, and leadership validation.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>Product Docs</h3>
+        <ul>
+          <li><a href="https://grafana.com/docs/grafana-cloud/">Grafana Cloud docs</a></li>
+          <li><a href="https://grafana.com/docs/grafana/latest/introduction/">Grafana introduction docs</a></li>
+          <li><a href="https://grafana.com/docs/loki/latest/">Loki docs</a></li>
+          <li><a href="https://grafana.com/docs/tempo/latest/">Tempo docs</a></li>
+          <li><a href="https://grafana.com/docs/mimir/latest/">Mimir docs</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Company / Community</h3>
+        <ul>
+          <li><a href="https://github.com/grafana/">Grafana Labs on GitHub</a></li>
+          <li><a href="https://grafana.com/blog/">Grafana blog</a></li>
+          <li><a href="https://grafana.com/events/">Grafana events</a></li>
+          <li><a href="https://grafana.com/about/careers/">Careers and culture</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Market Comparisons To Add</h3>
+        <ul>
+          <li><a href="https://www.datadoghq.com/">Datadog</a></li>
+          <li><a href="https://newrelic.com/">New Relic</a></li>
+          <li><a href="https://www.splunk.com/">Splunk</a></li>
+          <li><a href="https://opentelemetry.io/">OpenTelemetry</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Evidence Still Worth Verifying</h3>
+        <ul>
+          <li>Current executive roster from official/current sources.</li>
+          <li>Whether the reported 2026 $9B valuation round closed.</li>
+          <li>Current packaging for OnCall / incident management.</li>
+          <li>Fresh official marquee customer logo list.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">Grafana Labs strategic brief · private research artifact · prepared for Thi · sources separated from interpretation.</footer>
+</body>
+</html>
+
